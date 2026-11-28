@@ -15,7 +15,7 @@
 <title>Grados de Escala</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
 <style>
-/* Layout: una columna de 560px max. Inicio = camino en zigzag de unidades; lección = barra superior, zona de pregunta con scroll interno y panel inferior en el flujo. */
+/* Layout: una columna de 560px max. Inicio = tarjetas de práctica, camino en zigzag de unidades y chuleta discreta al final; lección = barra superior, zona de pregunta con scroll interno y panel inferior en el flujo. */
 :root{
   --bg:#F3F5FB; --surface:#FFFFFF; --ink:#1D2333; --muted:#667090; --line:#DCE1EE;
   --primary:#4F5BE8; --primary-d:#3640BC; --primary-t:#E9EBFD; --primary-text:#3A45C9; --on-p:#FFFFFF;
@@ -97,17 +97,7 @@ svg{display:block}
 .free h2{margin:0;font:600 19px var(--font-d)}
 .free p{margin:2px 0 0;color:var(--muted);font-size:14px}
 .free .btn{width:auto;padding:12px 16px;flex:none}
-.cheat{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:0 16px}
-.cheat summary{list-style:none;cursor:pointer;padding:14px 0;font:600 18px var(--font-d);display:flex;justify-content:space-between;align-items:center}
-.cheat summary::-webkit-details-marker{display:none}
-.cheat summary::after{content:"＋";color:var(--muted);font:700 20px var(--font-b)}
-.cheat[open] summary::after{content:"－"}
-.cheat table{width:100%;border-collapse:collapse;margin:0 0 14px;font-variant-numeric:tabular-nums}
-.cheat th,.cheat td{padding:8px 6px;text-align:left;border-top:2px solid var(--line);font-size:15px}
-.cheat th{color:var(--muted);font:700 12px var(--font-d);letter-spacing:.1em;text-transform:uppercase;border-top:0}
-.cheat td b{font-family:var(--font-d);font-size:17px}
-.cheat .note{margin:0 0 14px;color:var(--muted);font-size:14px}
-.path{display:flex;flex-direction:column;align-items:center;gap:30px;padding:46px 0 48px;overflow-x:clip}
+.path{display:flex;flex-direction:column;align-items:center;gap:30px;padding:46px 0 36px;overflow-x:clip}
 .stop{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(250px,100%);transform:translateX(var(--dx,0px))}
 .go{position:relative;margin-bottom:12px;padding:6px 12px;border-radius:12px;background:var(--surface);border:2px solid var(--line);color:var(--primary-text);font:700 13px var(--font-d);letter-spacing:.1em;text-transform:uppercase}
 .go::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:var(--surface);border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
@@ -121,6 +111,20 @@ svg{display:block}
 .stop p{margin:0;color:var(--muted);font-size:14px}
 .stop.locked h3{color:var(--lock-ink)}
 .best{margin-top:4px;font:700 12px var(--font-d);letter-spacing:.08em;text-transform:uppercase;color:var(--good-ink)}
+
+/* Chuleta: al final de la página y discreta */
+.cheat{padding:0 0 28px;text-align:center}
+.cheat summary{list-style:none;cursor:pointer;display:inline-block;padding:8px 12px;border-radius:10px;font:700 13px var(--font-b);color:var(--muted)}
+.cheat summary::-webkit-details-marker{display:none}
+.cheat summary:hover{color:var(--ink)}
+.cheat summary:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.cheat[open] summary{margin-bottom:8px}
+.cheat .box{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:6px 14px 4px}
+.cheat table{width:100%;border-collapse:collapse;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.cheat th,.cheat td{padding:7px 4px;text-align:left;border-top:2px solid var(--line);font-size:14px}
+.cheat th{color:var(--muted);font:700 11px var(--font-d);letter-spacing:.1em;text-transform:uppercase;border-top:0}
+.cheat td b{font-family:var(--font-d);font-size:15px}
+.cheat .note{margin:0 0 12px;color:var(--muted);font-size:13px}
 
 /* Lección */
 .lesson{display:flex;flex-direction:column;height:100%;min-height:0}
@@ -141,6 +145,7 @@ svg{display:block}
   background:var(--surface); color:var(--ink); border:2px solid var(--line); box-shadow:0 4px 0 var(--line);
   font:600 30px var(--font-d);
 }
+.opt.txt{font-size:21px;padding:22px 8px}
 .opt .k{position:absolute;top:8px;left:10px;font:700 12px var(--font-b);color:var(--muted);border:1.5px solid var(--line);border-radius:6px;padding:0 6px}
 .opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .opt.sel{border-color:var(--primary);background:var(--primary-t);box-shadow:0 4px 0 var(--primary);color:var(--primary-text)}
@@ -160,6 +165,30 @@ svg{display:block}
 .letters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 .letters .opt,.accs .opt{padding:12px 4px;min-height:58px;font-size:22px}
 .accs{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:10px;margin-top:12px}
+.cap{margin-top:16px;font:700 13px var(--font-d);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cap+.accs{margin-top:8px}
+
+/* Escala completa */
+.scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px}
+.cell{
+  min-height:78px;padding:6px 2px 8px;border-radius:12px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:var(--surface);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);
+}
+.cell i{font:700 11px var(--font-b);color:var(--muted);font-style:normal}
+.cell b{font:600 clamp(13px,3.7vw,20px)/1.1 var(--font-d);overflow-wrap:anywhere}
+.cell b em{font-style:normal;color:var(--muted)}
+.cell small{font:600 11px/1.1 var(--font-d);min-height:12px;overflow-wrap:anywhere}
+.cell.fixed{background:var(--primary-t);border-color:var(--primary);color:var(--primary-text);box-shadow:0 3px 0 var(--primary)}
+.cell.fixed i{color:var(--primary-text)}
+.cell.act{border-color:var(--primary);box-shadow:0 3px 0 var(--primary)}
+.cell.has b{color:var(--primary-text)}
+.cell.right{border-color:var(--good);background:var(--good-bg);color:var(--good-ink);box-shadow:0 3px 0 var(--good)}
+.cell.right b,.cell.right i{color:var(--good-ink)}
+.cell.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad-ink);box-shadow:0 3px 0 var(--bad)}
+.cell.wrong b,.cell.wrong i{color:var(--bad-ink)}
+.cell:disabled{cursor:default}
+
 .kbd{margin-top:22px;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px}
 .kbd svg{width:100%;height:auto}
 .kw{fill:var(--key-w);stroke:var(--line);stroke-width:1}
@@ -176,6 +205,7 @@ svg{display:block}
 .fb-t{display:flex;align-items:center;gap:10px;font:600 22px var(--font-d)}
 .fb-t svg{width:28px;height:28px;flex:none}
 .fb-a{margin-top:6px;font:600 26px var(--font-d)}
+.fb-a.sm{font-size:20px;line-height:1.35}
 .fb-d{margin-top:6px;font-size:15px;color:inherit;opacity:.92}
 .fb-d b{font-family:var(--font-d);font-size:17px}
 .row{display:flex;gap:10px;margin-top:14px}
@@ -229,6 +259,13 @@ const IV={
   '7m':{n:7,s:10,q:'menor'},     '7M':{n:7,s:11,q:'mayor'}
 };
 const OPP={'2m':'2M','2M':'2m','3m':'3M','3M':'3m','4J':'4A','4A':'4J','5J':'5d','5d':'5J','6m':'6M','6M':'6m','7m':'7M','7M':'7m'};
+const SCALES={
+  mayor:{n:'mayor',off:[0,2,4,5,7,9,11],pat:'T · T · s · T · T · T · s'},
+  natural:{n:'menor natural',off:[0,2,3,5,7,8,10],pat:'T · s · T · T · s · T · T'},
+  armonica:{n:'menor armónica',off:[0,2,3,5,7,8,11],pat:'T · s · T · T · s · 1½ · s'},
+  melodica:{n:'menor melódica',off:[0,2,3,5,7,9,11],pat:'T · s · T · T · T · T · s'}
+};
+const ALLST=['mayor','natural','armonica','melodica'];
 const mod=(a,n)=>((a%n)+n)%n;
 const pcOf=n=>mod(NAT[n.l]+n.a,12);
 const accFor=(l,pc)=>mod(pc-NAT[l]+6,12)-6;
@@ -237,6 +274,11 @@ const down=(n,k)=>{const i=IV[k];const l=mod(n.l-(i.n-1),7);return {l,a:accFor(l
 const nm=n=>ES[n.l]+(ACC[n.a]!==undefined?ACC[n.a]:'?');
 const same=(a,b)=>a.l===b.l&&a.a===b.a;
 const ivLabel=k=>IV[k].n+'.º grado '+IV[k].q;
+const ivShort=k=>IV[k].n+'.º '+IV[k].q;
+const ord=d=>(d+1)+'.º';
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const scaleNotes=(root,st)=>{const r=pcOf(root);return SCALES[st].off.map((o,d)=>{const l=(root.l+d)%7;return {l,a:accFor(l,r+o)};});};
+const maxAcc=ns=>ns.reduce((m,n)=>Math.max(m,Math.abs(n.a)),0);
 
 const R_NAT=[0,1,2,3,4,5,6].map(l=>({l,a:0}));
 const R_MID=[],R_ALL=[];
@@ -247,61 +289,127 @@ for(let l=0;l<7;l++)for(const a of [-1,0,1]){
 }
 
 const ALL6=['2m','2M','3m','3M','4J','5J','6m','6M','7m','7M'];
+const ALL8=ALL6.concat(['4A','5d']);
 const UNITS=[
   {id:1,t:'Terceras',d:'3.º mayor y menor',iv:['3M','3m'],roots:R_NAT,maxA:1,inv:0,build:0},
   {id:2,t:'Cuartas y quintas',d:'4.º y 5.º justos',iv:['4J','5J'],rev:['3M','3m'],roots:R_NAT,maxA:1,inv:.3,build:.2},
   {id:3,t:'Segundas',d:'2.º mayor y menor',iv:['2M','2m'],rev:['3M','3m','4J','5J'],roots:R_NAT,maxA:1,inv:.35,build:.25},
   {id:4,t:'Sextas',d:'6.º mayor y menor',iv:['6M','6m'],rev:['2M','2m','3M','3m','4J','5J'],roots:R_NAT,maxA:1,inv:.35,build:.3},
   {id:5,t:'Séptimas',d:'7.º mayor y menor',iv:['7M','7m'],rev:['2M','2m','6M','6m'],roots:R_NAT,maxA:1,inv:.4,build:.3},
-  {id:6,t:'Todos los grados',d:'Sobre notas naturales',iv:ALL6,roots:R_NAT,maxA:1,inv:.4,build:.4},
-  {id:7,t:'Con alteraciones',d:'Sostenidos y bemoles',iv:ALL6,roots:R_MID,maxA:1,inv:.4,build:.4},
-  {id:8,t:'Maestro',d:'Aumentados, disminuidos y dobles alteraciones',iv:ALL6.concat(['4A','5d']),roots:R_ALL,maxA:2,inv:.4,build:.5}
+  {id:6,t:'Todos los grados',d:'Sobre notas naturales',iv:ALL6,roots:R_NAT,maxA:1,inv:.4,build:.4,mix:{iv:.8,deg:.2}},
+  {id:7,t:'Con alteraciones',d:'Sostenidos y bemoles',iv:ALL6,roots:R_MID,maxA:1,inv:.4,build:.4,mix:{iv:.8,deg:.2}},
+  {id:8,t:'Maestro',d:'Aumentados, disminuidos y dobles alteraciones',iv:ALL8,roots:R_ALL,maxA:2,inv:.4,build:.5,mix:{iv:.8,deg:.2}},
+  {id:9,t:'Al revés',d:'¿Qué grado es esta nota?',iv:ALL6,roots:R_NAT,maxA:1,mix:{deg:1}},
+  {id:10,t:'Escalas mayores',d:'Escribe la escala completa',st:['mayor'],roots:R_MID,maxA:1,mix:{scl:.65,mdeg:.35}},
+  {id:11,t:'Menor natural',d:'Escalas y grados del modo menor',st:['natural'],rst:['mayor'],roots:R_MID,maxA:1,mix:{scl:.6,mdeg:.4}},
+  {id:12,t:'Armónica y melódica',d:'Las dos menores con alteraciones',st:['armonica','melodica'],rst:['natural'],roots:R_MID,maxA:1,mix:{scl:.6,mdeg:.4}},
+  {id:13,t:'Todas las escalas',d:'Con dobles alteraciones',iv:ALL8,st:ALLST,roots:R_ALL,maxA:2,mix:{scl:.5,mdeg:.3,deg:.2}}
 ];
-const FREE={id:'free',t:'Práctica libre',iv:ALL6,roots:R_MID,maxA:1,inv:.4,build:.4};
+const FREE={id:'free',t:'Práctica libre',iv:ALL6,st:ALLST,roots:R_MID,maxA:1,inv:.4,build:.4,mix:{iv:.55,deg:.2,scl:.1,mdeg:.15}};
+const REVIEW={id:'review',t:'Repaso de errores',maxA:2};
 
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;};
 
+/* ---------- Generación de preguntas ---------- */
+function qIv(u,used){
+  const pool=(u.rev&&Math.random()<.25)?u.rev:u.iv;
+  const k=pick(pool),root=pick(u.roots),tgt=up(root,k);
+  if(Math.abs(tgt.a)>u.maxA||Math.abs(root.a)>u.maxA)return null;
+  const inv=Math.random()<(u.inv||0);
+  const key='i'+(inv?'i':'f')+root.l+','+root.a+k;
+  if(used.has(key))return null;used.add(key);
+  return {type:'iv',k,root,tgt,inv,ans:inv?root:tgt,mode:Math.random()<(u.build||0)?'build':'choice',tries:0,opts:null,maxA:u.maxA};
+}
+function qDeg(u,used){
+  const k=pick(u.iv),root=pick(u.roots),tgt=up(root,k);
+  if(Math.abs(tgt.a)>u.maxA||Math.abs(root.a)>u.maxA)return null;
+  const key='d'+root.l+','+root.a+k;
+  if(used.has(key))return null;used.add(key);
+  return {type:'deg',k,root,tgt,ans:k,pool:u.iv,mode:'choice',tries:0,opts:null,maxA:u.maxA};
+}
+function qScl(u,used){
+  const st=pick((u.rst&&Math.random()<.25)?u.rst:u.st),root=pick(u.roots);
+  const notes=scaleNotes(root,st);
+  if(maxAcc(notes)>u.maxA)return null;
+  const key='s'+st+root.l+','+root.a;
+  if(used.has(key))return null;used.add(key);
+  return {type:'scl',st,root,notes,mode:'scale',tries:0,opts:null,maxA:u.maxA};
+}
+function qMdeg(u,used){
+  const st=pick((u.rst&&Math.random()<.25)?u.rst:u.st),root=pick(u.roots);
+  const notes=scaleNotes(root,st);
+  if(maxAcc(notes)>u.maxA)return null;
+  const d=pick([1,2,3,4,5,6,2,5,6]);
+  const key='m'+st+root.l+','+root.a+d;
+  if(used.has(key))return null;used.add(key);
+  const pref=ALLST.filter(s=>s!==st).map(s=>scaleNotes(root,s)[d]);
+  return {type:'mdeg',st,root,d,notes,ans:notes[d],pref,mode:'choice',tries:0,opts:null,maxA:u.maxA};
+}
+function pickType(u){
+  const m=u.mix||{iv:1};let tot=0;for(const k in m)tot+=m[k];
+  let r=Math.random()*tot;for(const k in m){r-=m[k];if(r<=0)return k;}return 'iv';
+}
 function makeQ(u,used){
-  for(let t=0;t<300;t++){
-    const pool=(u.rev&&Math.random()<.25)?u.rev:u.iv;
-    const k=pick(pool), root=pick(u.roots), tgt=up(root,k);
-    if(Math.abs(tgt.a)>u.maxA||Math.abs(root.a)>u.maxA)continue;
-    const inv=Math.random()<u.inv;
-    const key=(inv?'i':'f')+root.l+','+root.a+k;
-    if(used.has(key))continue;
-    used.add(key);
-    return {k,root,tgt,inv,ans:inv?root:tgt,mode:Math.random()<u.build?'build':'choice',tries:0,opts:null};
+  for(let t=0;t<400;t++){
+    const ty=pickType(u);
+    const q=ty==='deg'?qDeg(u,used):ty==='scl'?qScl(u,used):ty==='mdeg'?qMdeg(u,used):qIv(u,used);
+    if(q)return q;
   }
   return null;
 }
-function makeOptions(q,u){
-  const c=q.ans, seen=new Set([c.l+','+c.a]), cand=[];
+function noteOpts(c,maxA,pref){
+  const seen=new Set([c.l+','+c.a]),cand=[];
   const add=(n,first)=>{
-    if(!n||Math.abs(n.a)>u.maxA)return;
-    const key=n.l+','+n.a; if(seen.has(key))return; seen.add(key);
-    if(first)cand.unshift(n); else cand.push(n);
+    if(!n||Math.abs(n.a)>maxA)return;
+    const key=n.l+','+n.a;if(seen.has(key))return;seen.add(key);
+    if(first)cand.unshift(n);else cand.push(n);
   };
-  const o=OPP[q.k];
-  const rest=[];
-  const pc=pcOf(c);
-  rest.push({l:(c.l+1)%7,a:accFor((c.l+1)%7,pc)});
-  rest.push({l:(c.l+6)%7,a:accFor((c.l+6)%7,pc)});
-  rest.push({l:c.l,a:c.a+1});
-  rest.push({l:c.l,a:c.a-1});
-  rest.push({l:(c.l+1)%7,a:c.a});
-  rest.push({l:(c.l+6)%7,a:c.a});
-  shuffle(rest).forEach(n=>add(n,false));
-  add(q.inv?down(q.tgt,o):up(q.root,o),true);
-  let safety=0;
-  while(cand.length<3&&safety++<60)add({l:Math.floor(Math.random()*7),a:pick([-1,0,1])},false);
+  const pc=pcOf(c),l1=(c.l+1)%7,l2=(c.l+6)%7;
+  shuffle([{l:l1,a:accFor(l1,pc)},{l:l2,a:accFor(l2,pc)},{l:c.l,a:c.a+1},{l:c.l,a:c.a-1},{l:l1,a:c.a},{l:l2,a:c.a}]).forEach(n=>add(n,false));
+  (pref||[]).forEach(n=>add(n,true));
+  let s=0;while(cand.length<3&&s++<80)add({l:Math.floor(Math.random()*7),a:pick([-1,0,1])},false);
   return shuffle([c].concat(cand.slice(0,3)));
+}
+function degOpts(q){
+  const keys=[q.k],seen=new Set(keys);
+  const add=k=>{if(k&&!seen.has(k)){seen.add(k);keys.push(k);}};
+  add(OPP[q.k]);
+  shuffle(q.pool.filter(k=>!seen.has(k))).forEach(add);
+  return shuffle(keys.slice(0,4));
+}
+function makeOptions(q){
+  if(q.type==='deg')return degOpts(q);
+  if(q.type==='mdeg')return noteOpts(q.ans,q.maxA,q.pref);
+  const o=OPP[q.k];
+  return noteOpts(q.ans,q.maxA,[q.inv?down(q.tgt,o):up(q.root,o)]);
+}
+
+/* ---------- Errores guardados ---------- */
+const desc=q=>({t:q.type,k:q.k,root:q.root,inv:!!q.inv,st:q.st,d:q.d});
+const dkey=e=>[e.t,e.k||'',e.root.l,e.root.a,e.inv?1:0,e.st||'',e.d==null?'':e.d].join('|');
+function addErr(q){const e=desc(q),k=dkey(e);S.errs=S.errs.filter(x=>dkey(x)!==k);S.errs.unshift(e);S.errs=S.errs.slice(0,30);save();}
+function delErr(q){const k=dkey(desc(q));S.errs=S.errs.filter(x=>dkey(x)!==k);save();}
+function rebuild(e){
+  const root=e.root;
+  if(e.t==='iv'){
+    const tgt=up(root,e.k);
+    return {type:'iv',k:e.k,root,tgt,inv:e.inv,ans:e.inv?root:tgt,mode:Math.random()<.4?'build':'choice',tries:0,opts:null,maxA:Math.max(1,Math.abs(root.a),Math.abs(tgt.a))};
+  }
+  if(e.t==='deg'){
+    const tgt=up(root,e.k),pool=(e.k==='4A'||e.k==='5d')?ALL8:ALL6;
+    return {type:'deg',k:e.k,root,tgt,ans:e.k,pool,mode:'choice',tries:0,opts:null,maxA:Math.max(1,Math.abs(root.a),Math.abs(tgt.a))};
+  }
+  const notes=scaleNotes(root,e.st),mx=Math.max(1,maxAcc(notes));
+  if(e.t==='scl')return {type:'scl',st:e.st,root,notes,mode:'scale',tries:0,opts:null,maxA:mx};
+  const pref=ALLST.filter(s=>s!==e.st).map(s=>scaleNotes(root,s)[e.d]);
+  return {type:'mdeg',st:e.st,root,d:e.d,notes,ans:notes[e.d],pref,mode:'choice',tries:0,opts:null,maxA:mx};
 }
 
 /* ---------- Estado ---------- */
 const KEY='grados-escala-v1';
-const DEF=()=>({xp:0,streak:0,last:'',done:{},sound:true});
-function load(){try{const r=localStorage.getItem(KEY);if(r)return Object.assign(DEF(),JSON.parse(r));}catch(e){}return DEF();}
+const DEF=()=>({xp:0,streak:0,last:'',done:{},sound:true,errs:[]});
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=Object.assign(DEF(),JSON.parse(r));if(!Array.isArray(o.errs))o.errs=[];return o;}}catch(e){}return DEF();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function curStreak(){const t=fmt(new Date()),y=fmt(new Date(Date.now()-864e5));return(S.last===t||S.last===y)?S.streak:0;}
@@ -312,6 +420,7 @@ let S=load(), view='home', L=null, lastView='';
 /* ---------- Sonido ---------- */
 let ctx=null;
 function audio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();return ctx;}catch(e){return null;}}
+const hz=m=>440*Math.pow(2,(m-69)/12);
 function tone(f,t0,dur,vol,type){
   const c=audio();if(!c)return;
   const o=c.createOscillator(),g=c.createGain();
@@ -320,17 +429,84 @@ function tone(f,t0,dur,vol,type){
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
   o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.05);
 }
-const hz=m=>440*Math.pow(2,(m-69)/12);
 function sfx(kind){
   if(!S.sound)return;
   if(kind==='ok'){tone(hz(76),0,.18,.12,'sine');tone(hz(83),.1,.28,.12,'sine');}
   else if(kind==='bad'){tone(hz(52),0,.28,.1,'sawtooth');}
   else if(kind==='win'){[72,76,79,84].forEach((m,i)=>tone(hz(m),i*.12,.3,.12,'sine'));}
 }
-function playIv(q){
-  const r=pcOf(q.root), base=60+(r>6?r-12:r), t=base+IV[q.k].s;
-  tone(hz(base),0,.7,.16);tone(hz(t),.6,.7,.16);
-  tone(hz(base),1.4,1.1,.11);tone(hz(t),1.4,1.1,.11);
+
+/* Piano de cola sintetizado: parciales con ligera inarmonicidad, dos cuerdas por nota
+   (una decae rápido y otra lento), golpe de martillo, filtro que se oscurece y reverb de sala. */
+let busRef=null,noiseRef=null;
+function makeIR(c){
+  const len=Math.floor(c.sampleRate*2.4),b=c.createBuffer(2,len,c.sampleRate),ramp=c.sampleRate*.012;
+  for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<len;i++){const x=i/len;d[i]=(Math.random()*2-1)*Math.pow(1-x,3)*(i<ramp?i/ramp:1);}}
+  return b;
+}
+function getBus(c){
+  if(busRef&&busRef.c===c)return busRef.n;
+  const inp=c.createGain(),comp=c.createDynamicsCompressor();
+  comp.threshold.value=-20;comp.knee.value=20;comp.ratio.value=3;comp.attack.value=.004;comp.release.value=.3;
+  const dry=c.createGain();dry.gain.value=.85;
+  const conv=c.createConvolver();conv.buffer=makeIR(c);
+  const lpw=c.createBiquadFilter();lpw.type='lowpass';lpw.frequency.value=4200;
+  const wet=c.createGain();wet.gain.value=.3;
+  inp.connect(dry);dry.connect(comp);
+  inp.connect(conv);conv.connect(lpw);lpw.connect(wet);wet.connect(comp);
+  comp.connect(c.destination);
+  busRef={c,n:inp};return inp;
+}
+function getNoise(c){
+  if(noiseRef&&noiseRef.c===c)return noiseRef.b;
+  const b=c.createBuffer(1,Math.floor(c.sampleRate*.3),c.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  noiseRef={c,b};return b;
+}
+function piano(midi,t0,hold,vel){
+  const c=audio();if(!c)return;
+  const out=getBus(c),f0=hz(midi),t=c.currentTime+.02+t0,rel=t+hold;
+  const tau=Math.max(1.2,4.4*Math.pow(261.6/f0,.5));
+  const B=0.00005+0.00012*Math.pow(f0/261.6,1.8);
+  const note=c.createGain(),lp=c.createBiquadFilter();
+  lp.type='lowpass';lp.Q.value=.5;
+  lp.frequency.setValueAtTime(Math.min(11000,f0*(6+vel*12)),t);
+  lp.frequency.exponentialRampToValueAtTime(Math.max(900,f0*3),t+1.8);
+  note.connect(lp);
+  if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=Math.max(-.5,Math.min(.5,(midi-62)/48));lp.connect(p);p.connect(out);}
+  else lp.connect(out);
+  note.gain.setValueAtTime(1,t);note.gain.setValueAtTime(1,rel);note.gain.setTargetAtTime(0,rel,.09);
+  const parts=[];let sum=0;
+  for(let k=1;k<=18;k++){
+    const fk=k*f0*Math.sqrt(1+B*k*k);if(fk>9500)break;
+    const a=Math.pow(k,-0.9)*(0.35+0.65*Math.abs(Math.sin(k*Math.PI*.115)));
+    parts.push({k,fk,a});sum+=a*(k<=6?1.55:1);
+  }
+  const lvl=.36*vel/sum;
+  parts.forEach(p=>{
+    const tk=tau/(1+.6*(p.k-1));
+    const strings=p.k<=6?[{f:.9995,a:1,t:1},{f:1.0005,a:.55,t:2.6}]:[{f:1,a:1,t:1}];
+    strings.forEach(s=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type='sine';o.frequency.value=p.fk*s.f;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl*p.a*s.a,t+.003);g.gain.setTargetAtTime(0,t+.003,tk*s.t);
+      o.connect(g);g.connect(note);o.start(t);o.stop(rel+.7);
+    });
+  });
+  const ns=c.createBufferSource();ns.buffer=getNoise(c);
+  const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=Math.min(4000,f0*5+600);bp.Q.value=.9;
+  const ng=c.createGain();ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(.05*vel,t+.002);ng.gain.setTargetAtTime(0,t+.002,.012);
+  ns.connect(bp);bp.connect(ng);ng.connect(out);ns.start(t);ns.stop(t+.12);
+}
+function playQ(q){
+  const r=pcOf(q.root),base=60+(r>6?r-12:r),v=()=>.82+Math.random()*.1;
+  if(q.type==='scl'||q.type==='mdeg'){
+    SCALES[q.st].off.concat([12]).forEach((o,i)=>piano(base+o,i*.4,i===7?2.2:.55,v()));
+    return;
+  }
+  const t=base+IV[q.k].s;
+  piano(base,0,1.1,v());piano(t,.8,1.1,v());
+  piano(base,2.1,2.2,v()*.95);piano(t,2.1,2.2,v()*.95);
 }
 
 /* ---------- Iconos ---------- */
@@ -349,7 +525,7 @@ const IC={
 function homeHTML(){
   const cur=UNITS.findIndex(u=>S.done[u.id]==null);
   const stops=UNITS.map((u,i)=>{
-    const done=S.done[u.id]!=null, locked=!(i===0||S.done[UNITS[i-1].id]!=null);
+    const done=S.done[u.id]!=null,locked=!(i===0||S.done[UNITS[i-1].id]!=null);
     const dx=Math.round(Math.sin(i*1.05)*58);
     const cls=done?'done':locked?'locked':'';
     const inner=done?IC.check:locked?IC.lock:String(u.id);
@@ -361,19 +537,24 @@ function homeHTML(){
       +'</div>';
   }).join('');
   const rows=[['2.º','menor 1','mayor 2'],['3.º','menor 3','mayor 4'],['4.º','justo 5','aumentado 6'],['5.º','disminuido 6','justo 7'],['6.º','menor 8','mayor 9'],['7.º','menor 10','mayor 11']];
-  const table='<table><thead><tr><th>Grado</th><th>Más corto</th><th>Más largo</th></tr></thead><tbody>'
+  const t1='<table><thead><tr><th>Grado</th><th>Más corto</th><th>Más largo</th></tr></thead><tbody>'
     +rows.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</tbody></table>'
     +'<p class="note">Cifras en semitonos desde la tónica. Cada grado usa su propia letra: el 7.º de Do siempre es Si, nunca La♯.</p>';
+  const t2='<table><thead><tr><th>Escala</th><th>Patrón</th></tr></thead><tbody>'
+    +ALLST.map(s=>'<tr><td><b>'+cap(SCALES[s].n)+'</b></td><td>'+SCALES[s].pat+'</td></tr>').join('')+'</tbody></table>'
+    +'<p class="note">T = tono (2 semitonos) · s = semitono. La melódica se escribe al subir.</p>';
+  const n=S.errs.length;
   return '<div class="hdr"><h1 class="brand">Grados de Escala<small>Intervalos desde la tónica</small></h1>'
     +'<div class="chips"><div class="chip flame" title="Racha">'+IC.flame+curStreak()+'</div><div class="chip xp" title="XP">'+IC.bolt+S.xp+'</div>'
     +'<button class="icon-btn" data-act="sound" aria-label="'+(S.sound?'Silenciar':'Activar sonido')+'">'+(S.sound?IC.sp:IC.mute)+'</button></div></div>'
-    +'<div class="free"><div><h2>Práctica libre</h2><p>Preguntas al azar de todos los grados</p></div><button class="btn" data-act="free">Ir</button></div>'
-    +'<details class="cheat"><summary>Chuleta de semitonos</summary>'+table+'</details>'
-    +'<div class="path">'+stops+'</div>';
+    +'<div class="free"><div><h2>Práctica libre</h2><p>Grados y escalas al azar</p></div><button class="btn" data-act="free">Ir</button></div>'
+    +'<div class="free"><div><h2>Repaso de errores</h2><p>'+(n?n+(n===1?' pendiente':' pendientes')+' · practica lo que fallaste':'Nada pendiente por ahora')+'</p></div><button class="btn" data-act="review" '+(n?'':'disabled')+'>Repasar</button></div>'
+    +'<div class="path">'+stops+'</div>'
+    +'<details class="cheat"><summary>Chuleta de semitonos</summary><div class="box">'+t1+t2+'</div></details>';
 }
 
 function buildHTML(q,fb){
-  const accs=L.u.maxA>=2?[-2,-1,0,1,2]:[-1,0,1];
+  const accs=q.maxA>=2?[-2,-1,0,1,2]:[-1,0,1];
   const cur=L.sel!=null?nm({l:L.sel,a:L.accSel}):'—';
   const slotCls=fb?(L.ok?'slot right':'slot wrong'):(L.sel!=null?'slot has':'slot');
   const letters=ES.map((n,i)=>'<button class="opt '+(L.sel===i?'sel':'')+'" data-act="let" data-i="'+i+'" '+(fb?'disabled':'')+'>'+n+'</button>').join('');
@@ -382,46 +563,120 @@ function buildHTML(q,fb){
     +'<div class="letters">'+letters+'</div><div class="accs" style="--n:'+accs.length+'">'+ab+'</div>';
 }
 function choiceHTML(q,fb){
-  if(!q.opts)q.opts=makeOptions(q,L.u);
-  return '<div class="opts">'+q.opts.map((n,i)=>{
-    let cls='';
-    if(fb){ if(same(n,q.ans))cls='right'; else if(i===L.sel)cls='wrong'; }
-    else if(L.sel===i)cls='sel';
-    return '<button class="opt '+cls+'" data-act="opt" data-i="'+i+'" '+(fb?'disabled':'')+'><span class="k">'+(i+1)+'</span>'+nm(n)+'</button>';
+  if(!q.opts)q.opts=makeOptions(q);
+  const isDeg=q.type==='deg';
+  return '<div class="opts">'+q.opts.map((o,i)=>{
+    const right=isDeg?o===q.ans:same(o,q.ans);
+    let cls=isDeg?'txt ':'';
+    if(fb){ if(right)cls+='right'; else if(i===L.sel)cls+='wrong'; }
+    else if(L.sel===i)cls+='sel';
+    return '<button class="opt '+cls+'" data-act="opt" data-i="'+i+'" '+(fb?'disabled':'')+'><span class="k">'+(i+1)+'</span>'+(isDeg?ivShort(o):nm(o))+'</button>';
   }).join('')+'</div>';
 }
-function kbdHTML(q){
-  const W=22,H=70,BW=14,r=pcOf(q.root),t=r+IV[q.k].s,whites=NAT;
-  let s='<svg viewBox="0 0 '+(14*W)+' '+H+'" role="img" aria-label="Teclado con '+nm(q.root)+' y '+nm(q.tgt)+' resaltadas">';
+function scaleHTML(q,fb){
+  const act=L.cursor,accs=q.maxA>=2?[-2,-1,0,1,2]:[-1,0,1];
+  const cells=q.notes.map((n,i)=>{
+    if(i===0)return '<button class="cell fixed" disabled aria-label="Grado 1: '+nm(n)+'"><i>1</i><b>'+nm(n)+'</b><small></small></button>';
+    const v=L.fill[i];let cls='cell',txt,sm='';
+    if(v==null)txt=ES[n.l]+'<em>?</em>';
+    else{
+      txt=nm({l:n.l,a:v});
+      if(fb){const ok=v===n.a;cls+=ok?' right':' wrong';if(!ok)sm='→ '+nm(n);}
+      else cls+=' has';
+    }
+    if(i===act&&!fb)cls+=' act';
+    return '<button class="'+cls+'" data-act="cell" data-i="'+i+'" '+(fb?'disabled':'')+' aria-label="Grado '+(i+1)+'"><i>'+(i+1)+'</i><b>'+txt+'</b><small>'+sm+'</small></button>';
+  }).join('');
+  const ab=accs.map(a=>'<button class="opt '+(L.fill[act]===a?'sel':'')+'" data-act="sacc" data-a="'+a+'" '+(fb?'disabled':'')+'>'+ACCBTN[a]+'</button>').join('');
+  return '<div class="scale">'+cells+'</div>'
+    +(fb?'':'<div class="cap">Alteración de '+ES[q.notes[act].l]+' (grado '+(act+1)+')</div><div class="accs" style="--n:'+accs.length+'">'+ab+'</div>');
+}
+function legend(a,b){
+  return '<div class="legend"><span><i class="dot" style="background:var(--primary)"></i>'+a+'</span><span><i class="dot" style="background:var(--good)"></i>'+b+'</span></div>';
+}
+function kbdHTML(marks,leg){
+  const W=22,H=70,BW=14,mp={};marks.forEach(m=>{mp[m.sem]=m;});
+  let s='<svg viewBox="0 0 '+(14*W)+' '+H+'" role="img" aria-label="Teclado con las notas resaltadas">';
   for(let i=0;i<14;i++){
-    const sem=Math.floor(i/7)*12+whites[i%7];
-    s+='<rect class="kw'+(sem===r?' hr':sem===t?' ht':'')+'" x="'+(i*W)+'" y="0" width="'+W+'" height="'+H+'" rx="3"/>';
-    if(sem===r)s+='<text class="mk" x="'+(i*W+W/2)+'" y="60">1</text>';
-    if(sem===t)s+='<text class="mk" x="'+(i*W+W/2)+'" y="60">'+IV[q.k].n+'</text>';
+    const sem=Math.floor(i/7)*12+NAT[i%7],m=mp[sem];
+    s+='<rect class="kw'+(m?' '+m.cls:'')+'" x="'+(i*W)+'" y="0" width="'+W+'" height="'+H+'" rx="3"/>';
+    if(m)s+='<text class="mk" x="'+(i*W+W/2)+'" y="60">'+m.label+'</text>';
   }
   for(let i=0;i<14;i++){
     if(![0,1,3,4,5].includes(i%7))continue;
-    const sem=Math.floor(i/7)*12+whites[i%7]+1, x=(i+1)*W-BW/2;
-    s+='<rect class="kb'+(sem===r?' hr':sem===t?' ht':'')+'" x="'+x+'" y="0" width="'+BW+'" height="42" rx="2.5"/>';
-    if(sem===r)s+='<text class="mk" x="'+(x+BW/2)+'" y="34">1</text>';
-    if(sem===t)s+='<text class="mk" x="'+(x+BW/2)+'" y="34">'+IV[q.k].n+'</text>';
+    const sem=Math.floor(i/7)*12+NAT[i%7]+1,m=mp[sem],x=(i+1)*W-BW/2;
+    s+='<rect class="kb'+(m?' '+m.cls:'')+'" x="'+x+'" y="0" width="'+BW+'" height="42" rx="2.5"/>';
+    if(m)s+='<text class="mk" x="'+(x+BW/2)+'" y="34">'+m.label+'</text>';
   }
-  s+='</svg>';
-  return '<div class="kbd">'+s+'<div class="legend"><span><i class="dot" style="background:var(--primary)"></i>'+nm(q.root)+' · tónica</span><span><i class="dot" style="background:var(--good)"></i>'+nm(q.tgt)+' · '+ivLabel(q.k)+'</span></div></div>';
+  return '<div class="kbd">'+s+'</svg>'+leg+'</div>';
+}
+function kbdFor(q){
+  const r=pcOf(q.root);
+  if(q.type==='scl'){
+    const marks=SCALES[q.st].off.map((o,d)=>({sem:r+o,cls:d?'ht':'hr',label:String(d+1)})).concat([{sem:r+12,cls:'hr',label:'8'}]);
+    return kbdHTML(marks,legend('Tónica','Grados de la escala'));
+  }
+  if(q.type==='mdeg'){
+    const o=SCALES[q.st].off[q.d];
+    return kbdHTML([{sem:r,cls:'hr',label:'1'},{sem:r+o,cls:'ht',label:String(q.d+1)}],legend(nm(q.root)+' · tónica',nm(q.ans)+' · '+ord(q.d)+' grado'));
+  }
+  const s=IV[q.k].s;
+  return kbdHTML([{sem:r,cls:'hr',label:'1'},{sem:r+s,cls:'ht',label:String(IV[q.k].n)}],legend(nm(q.root)+' · tónica',nm(q.tgt)+' · '+ivLabel(q.k)));
 }
 function fbHTML(){
-  const q=L.cur,it=IV[q.k],ok=L.ok;
-  const enh=!ok&&pcOf(L.given)===pcOf(q.ans);
-  const title=ok?pick(['¡Correcto!','¡Muy bien!','¡Exacto!','¡Perfecto!']):enh?'Suena igual, pero se escribe distinto':'Respuesta correcta';
-  const seq=[];for(let j=0;j<it.n;j++)seq.push(ES[(q.root.l+j)%7]);
-  const rule='Un '+it.n+'.º grado usa la '+it.n+'.ª letra: '+seq.map((s,j)=>j===seq.length-1?'<b>'+s+'</b>':s).join(' · ');
+  const q=L.cur,ok=L.ok;
+  const enh=!ok&&q.type!=='scl'&&q.type!=='deg'&&L.given&&pcOf(L.given)===pcOf(q.ans);
+  const bad=enh?'Suena igual, pero se escribe distinto':'Respuesta correcta';
+  let title,ans='',ansCls='fb-a',det='',rule='';
+  if(q.type==='scl'){
+    title=ok?pick(['¡Escala perfecta!','¡Impecable!','¡Exacto!']):'Así es la escala';
+    ans=q.notes.map(nm).join(' ');ansCls='fb-a sm';
+    det=nm(q.root)+' '+SCALES[q.st].n+': '+SCALES[q.st].pat;
+    if(!ok)rule='Cada letra se usa una vez y en orden. Las alteraciones salen del patrón de tonos (T) y semitonos (s).';
+  }else if(q.type==='mdeg'){
+    title=ok?pick(['¡Correcto!','¡Muy bien!','¡Exacto!','¡Perfecto!']):bad;
+    if(!ok)ans=nm(q.ans);
+    det=nm(q.root)+' '+SCALES[q.st].n+': '+q.notes.map((n,i)=>i===q.d?'<b>'+nm(n)+'</b>':nm(n)).join(' · ');
+    if(!ok)rule='Patrón: '+SCALES[q.st].pat;
+  }else if(q.type==='deg'){
+    const it=IV[q.k];
+    title=ok?pick(['¡Correcto!','¡Muy bien!','¡Exacto!','¡Perfecto!']):'Respuesta correcta';
+    ans=ivShort(q.k);
+    det=nm(q.root)+' → '+nm(q.tgt)+' · '+it.s+' semitonos';
+    if(!ok){
+      const seq=[];for(let j=0;j<it.n;j++)seq.push(ES[(q.root.l+j)%7]);
+      rule='Letras: '+seq.map((s,j)=>j===seq.length-1?'<b>'+s+'</b>':s).join(' · ')+' → es un '+it.n+'.º. Son '+it.s+' semitonos, y el '+it.n+'.º de '+it.s+' semitonos es '+it.q+'.';
+    }
+  }else{
+    const it=IV[q.k];
+    title=ok?pick(['¡Correcto!','¡Muy bien!','¡Exacto!','¡Perfecto!']):bad;
+    if(!ok||q.inv)ans=(q.inv?'Escala de ':'')+nm(q.ans);
+    det=nm(q.root)+' → '+nm(q.tgt)+' · '+it.s+' semitonos ('+ivLabel(q.k)+')';
+    if(!ok){
+      const seq=[];for(let j=0;j<it.n;j++)seq.push(ES[(q.root.l+j)%7]);
+      rule='Un '+it.n+'.º grado usa la '+it.n+'.ª letra: '+seq.map((s,j)=>j===seq.length-1?'<b>'+s+'</b>':s).join(' · ');
+    }
+  }
   let h='<div class="fb-t">'+(ok?IC.check:IC.x)+'<span>'+title+'</span></div>';
-  if(!ok||q.inv)h+='<div class="fb-a">'+(q.inv?'Escala de ':'')+nm(q.ans)+'</div>';
-  h+='<div class="fb-d">'+nm(q.root)+' → '+nm(q.tgt)+' · '+it.s+' semitonos ('+ivLabel(q.k)+')</div>';
-  if(!ok)h+='<div class="fb-d">'+rule+'</div>';
+  if(ans)h+='<div class="'+ansCls+'">'+ans+'</div>';
+  h+='<div class="fb-d">'+det+'</div>';
+  if(rule)h+='<div class="fb-d">'+rule+'</div>';
   return '<div class="foot '+(ok?'ok':'no')+'" role="status" aria-live="polite">'+h
-    +'<div class="row"><button class="btn ghost small" data-act="play" aria-label="Escuchar el intervalo">'+IC.sp+'Escuchar</button>'
+    +'<div class="row"><button class="btn ghost small" data-act="play" aria-label="Escuchar con piano">'+IC.sp+'Escuchar</button>'
     +'<button class="btn '+(ok?'good':'bad')+'" data-act="next">Continuar</button></div></div>';
+}
+function promptHTML(q){
+  if(q.type==='deg')return '¿Qué grado es <span class="nt">'+nm(q.tgt)+'</span> en <span class="nt">'+nm(q.root)+'</span>?';
+  if(q.type==='scl')return 'Escribe la escala de <span class="nt">'+nm(q.root)+'</span> <span class="deg">'+SCALES[q.st].n+'</span>';
+  if(q.type==='mdeg')return '¿Cuál es el <span class="deg">'+ord(q.d)+' grado</span> de <span class="nt">'+nm(q.root)+'</span> <span class="deg">'+SCALES[q.st].n+'</span>?';
+  return q.inv
+    ?'Si el <span class="deg">'+ivLabel(q.k)+'</span> es <span class="nt">'+nm(q.tgt)+'</span>, ¿cuál es la escala?'
+    :'¿Cuál es el <span class="deg">'+ivLabel(q.k)+'</span> de <span class="nt">'+nm(q.root)+'</span>?';
+}
+function canCheck(){
+  const q=L.queue[0];if(!q)return false;
+  if(q.type==='scl')return L.fill.every(x=>x!=null);
+  return L.sel!=null;
 }
 function lessonHTML(){
   const fb=L.state==='fb';
@@ -430,15 +685,17 @@ function lessonHTML(){
   const top='<div class="top"><button class="icon-btn" data-act="quit-ask" aria-label="Salir de la lección">'+IC.x+'</button>'
     +'<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'
     +'<div class="hearts" aria-label="'+L.hearts+' vidas">'+IC.heart+L.hearts+'</div></div>';
-  const prompt=q.inv
-    ?'Si el <span class="deg">'+ivLabel(q.k)+'</span> es <span class="nt">'+nm(q.tgt)+'</span>, ¿cuál es la escala?'
-    :'¿Cuál es el <span class="deg">'+ivLabel(q.k)+'</span> de <span class="nt">'+nm(q.root)+'</span>?';
-  const hint=q.inv?'Elige la nota con la que empieza la escala (la tónica).':(q.mode==='build'?'Escribe la nota: elige la letra y su alteración.':'');
-  const body='<div class="eyebrow">'+(q.inv?'Encuentra la escala':'Encuentra la nota')+'</div>'
-    +'<h2 class="prompt">'+prompt+'</h2>'+(hint?'<p class="hint">'+hint+'</p>':'')
-    +(q.mode==='build'?buildHTML(q,fb):choiceHTML(q,fb))
-    +(fb?kbdHTML(q):'');
-  const foot=fb?fbHTML():'<div class="foot"><button class="btn" data-act="check" '+(L.sel==null?'disabled':'')+'>Comprobar</button></div>';
+  let eyebrow,hint='',area;
+  if(q.type==='scl'){eyebrow='Escribe la escala';hint='Cada grado usa una letra distinta, en orden. Toca un casillero y elige su alteración.';area=scaleHTML(q,fb);}
+  else if(q.type==='deg'){eyebrow='Identifica el grado';hint='Elige el número y la calidad del grado, contando desde la tónica.';area=choiceHTML(q,fb);}
+  else if(q.type==='mdeg'){eyebrow='Grados de una escala';area=choiceHTML(q,fb);}
+  else{
+    eyebrow=q.inv?'Encuentra la escala':'Encuentra la nota';
+    hint=q.inv?'Elige la nota con la que empieza la escala (la tónica).':(q.mode==='build'?'Escribe la nota: elige la letra y su alteración.':'');
+    area=q.mode==='build'?buildHTML(q,fb):choiceHTML(q,fb);
+  }
+  const body='<div class="eyebrow">'+eyebrow+'</div><h2 class="prompt">'+promptHTML(q)+'</h2>'+(hint?'<p class="hint">'+hint+'</p>':'')+area+(fb?kbdFor(q):'');
+  const foot=fb?fbHTML():'<div class="foot"><button class="btn" data-act="check" '+(canCheck()?'':'disabled')+'>Comprobar</button></div>';
   const sheet=L.confirm?'<div class="sheet"><div><h2>¿Salir de la lección?</h2><p>Perderás el progreso de esta lección.</p>'
     +'<button class="btn" data-act="quit-no">Seguir practicando</button><button class="btn ghost" data-act="quit-yes">Salir</button></div></div>':'';
   return '<div class="lesson">'+top+'<div class="main">'+body+'</div>'+foot+'</div>'+sheet;
@@ -446,7 +703,7 @@ function lessonHTML(){
 function endHTML(){
   const acc=Math.round(L.firstTry/L.total*100);
   return '<div class="end"><div class="badge">'+IC.check+'</div>'
-    +'<h1>¡Lección completada!</h1><p>'+L.u.t+(L.u.id==='free'?'':' · Unidad '+L.u.id)+'</p>'
+    +'<h1>¡Lección completada!</h1><p>'+L.u.t+(typeof L.u.id==='number'?' · Unidad '+L.u.id:'')+'</p>'
     +'<div class="stats"><div class="stat xp"><i>XP</i><b>+'+L.xp+'</b></div><div class="stat ac"><i>Precisión</i><b>'+acc+' %</b></div><div class="stat hp"><i>Vidas</i><b>'+L.hearts+'</b></div></div>'
     +'<div class="streak">'+IC.flame+'Racha de '+curStreak()+(curStreak()===1?' día':' días')+'</div>'
     +'<button class="btn good" data-act="home">Continuar</button></div>';
@@ -465,59 +722,81 @@ function render(){
 }
 
 /* ---------- Lógica de la lección ---------- */
+const freshFill=()=>[0,null,null,null,null,null,null];
 function startLesson(u){
-  const used=new Set(),qs=[];
-  for(let i=0;i<10;i++){const q=makeQ(u,used);if(q)qs.push(q);}
-  L={u,queue:qs,total:qs.length,hearts:5,mastered:0,firstTry:0,sel:null,accSel:0,state:'ask',cur:null,ok:false,given:null,confirm:false,xp:0};
+  let qs=[];
+  if(u.id==='review'){qs=shuffle(S.errs).slice(0,10).map(rebuild);}
+  else{const used=new Set();for(let i=0;i<10;i++){const q=makeQ(u,used);if(q)qs.push(q);}}
+  if(!qs.length){view='home';render();return;}
+  L={u,queue:qs,total:qs.length,hearts:5,mastered:0,firstTry:0,sel:null,accSel:0,fill:freshFill(),cursor:1,state:'ask',cur:null,ok:false,given:null,confirm:false,xp:0};
   view='lesson';render();
 }
 function answer(){
-  const q=L.queue[0];if(!q||L.sel==null)return;
-  const given=q.mode==='choice'?q.opts[L.sel]:{l:L.sel,a:L.accSel};
-  const ok=same(given,q.ans);
+  const q=L.queue[0];if(!q||!canCheck())return;
+  let ok,given=null;
+  if(q.type==='scl'){ok=q.notes.every((n,i)=>i===0||L.fill[i]===n.a);}
+  else if(q.type==='deg'){given=q.opts[L.sel];ok=given===q.ans;}
+  else{given=q.mode==='choice'?q.opts[L.sel]:{l:L.sel,a:L.accSel};ok=same(given,q.ans);}
   L.cur=q;L.given=given;L.ok=ok;L.state='fb';L.queue.shift();
-  if(ok){L.mastered++;if(q.tries===0)L.firstTry++;sfx('ok');}
-  else{L.hearts--;q.tries++;q.opts=null;L.queue.push(q);sfx('bad');}
+  if(ok){
+    L.mastered++;if(q.tries===0)L.firstTry++;sfx('ok');
+    if(L.u.id==='review')delErr(q);
+  }else{
+    L.hearts--;q.tries++;L.queue.push(q);sfx('bad');addErr(q);
+  }
   render();
 }
 function next(){
+  if(L.cur&&!L.ok)L.cur.opts=null;
   if(L.hearts<=0){view='fail';render();return;}
   if(!L.queue.length){finish();return;}
-  L.state='ask';L.sel=null;L.accSel=0;render();
+  L.state='ask';L.sel=null;L.accSel=0;L.fill=freshFill();L.cursor=1;render();
 }
 function finish(){
   L.xp=10+L.firstTry;S.xp+=L.xp;
   const acc=Math.round(L.firstTry/L.total*100);
-  if(L.u.id!=='free')S.done[L.u.id]=Math.max(S.done[L.u.id]||0,acc);
+  if(typeof L.u.id==='number')S.done[L.u.id]=Math.max(S.done[L.u.id]||0,acc);
   const t=fmt(new Date()),y=fmt(new Date(Date.now()-864e5));
   if(S.last!==t){S.streak=(S.last===y)?S.streak+1:1;S.last=t;}
   save();sfx('win');view='done';render();
 }
+function setAcc(a){
+  L.fill[L.cursor]=a;
+  let n=L.fill.findIndex((v,i)=>i>L.cursor&&v==null);
+  if(n<0)n=L.fill.findIndex(v=>v==null);
+  if(n>0)L.cursor=n;
+}
 
-app.addEventListener('click',function(e){
+function onClick(e){
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const a=b.dataset.act;
   if(a==='start'){startLesson(UNITS.find(u=>String(u.id)===b.dataset.id));}
   else if(a==='free'){startLesson(FREE);}
+  else if(a==='review'){startLesson(REVIEW);}
   else if(a==='sound'){S.sound=!S.sound;save();render();}
   else if(a==='opt'||a==='let'){if(L.state==='ask'){L.sel=+b.dataset.i;render();}}
   else if(a==='acc'){if(L.state==='ask'){L.accSel=+b.dataset.a;render();}}
+  else if(a==='cell'){if(L.state==='ask'){const i=+b.dataset.i;if(i>0){L.cursor=i;render();}}}
+  else if(a==='sacc'){if(L.state==='ask'){setAcc(+b.dataset.a);render();}}
   else if(a==='check'){answer();}
   else if(a==='next'){next();}
-  else if(a==='play'){playIv(L.cur);}
+  else if(a==='play'){playQ(L.cur);}
   else if(a==='quit-ask'){L.confirm=true;render();}
   else if(a==='quit-no'){L.confirm=false;render();}
   else if(a==='quit-yes'||a==='home'){L=null;view='home';render();}
   else if(a==='retry'){startLesson(L.u);}
-});
+}
+app.addEventListener('click',onClick);
 document.addEventListener('keydown',function(e){
   if(view!=='lesson'||!L||L.confirm)return;
   if(e.target.closest&&e.target.closest('button'))return;
   if(e.key==='Enter'){if(L.state==='ask')answer();else next();}
-  else if(L.state==='ask'&&/^[1-4]$/.test(e.key)){const q=L.queue[0];if(q.mode==='choice'){L.sel=+e.key-1;render();}}
+  else if(L.state==='ask'&&/^[1-4]$/.test(e.key)){const q=L.queue[0];if(q&&q.mode==='choice'){L.sel=+e.key-1;render();}}
 });
 
-window.GE={up,down,nm,pcOf,IV,UNITS,FREE,makeQ,makeOptions,same};
+window.GE={up,down,nm,pcOf,IV,SCALES,ALLST,UNITS,FREE,REVIEW,makeQ,makeOptions,same,scaleNotes,rebuild,
+  click:function(act,data){onClick({target:{closest:function(){return {dataset:Object.assign({act:act},data||{}),disabled:false};}}});},
+  state:function(){return {L:L,S:S,view:view};}};
 render();
 })();
 </script>
